@@ -280,6 +280,7 @@
     "card_added": "Fiszka dodana",
     "card_add_error": "Nie udało się dodać fiszki",
     "view_btn": "Podgląd",
+    "view_flash_btn": "Fiszka",
     "edit_btn": "Edytuj",
     "delete_btn": "Usuń",
     "rating_update_error": "Nie udało się zaktualizować oceny",

@@ -6,13 +6,13 @@ import type { Content } from "@/types";
 interface Props {
   card: Content;
   collectionId: number;
-  layout?: "standard" | "document";
+  viewMode: "flashcard" | "document";
 }
 
-export function FlashCardPreview({ card, collectionId, layout }: Props) {
+export function FlashCardPreview({ card, collectionId, viewMode }: Props) {
   const { t } = useTranslation();
   const [flipped, setFlipped] = useState(false);
-  const isDoc = layout === "document";
+  const isDoc = viewMode === "document";
 
   return (
     <div onClick={isDoc ? undefined : () => setFlipped((f) => !f)} className={isDoc ? undefined : "cursor-pointer select-none"}>
@@ -26,7 +26,7 @@ export function FlashCardPreview({ card, collectionId, layout }: Props) {
         note={card.note}
         collectionId={collectionId}
         flipped={flipped}
-        layout={layout}
+        layout={isDoc ? "document" : "standard"}
         showBothSides={isDoc}
       />
     </div>

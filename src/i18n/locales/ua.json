@@ -281,6 +281,7 @@
     "card_added": "Картку додано",
     "card_add_error": "Не вдалося додати картку",
     "view_btn": "Перегляд",
+    "view_flash_btn": "Флешкарта",
     "edit_btn": "Редагувати",
     "delete_btn": "Видалити",
     "rating_update_error": "Не вдалося оновити рейтинг",

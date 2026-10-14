@@ -274,6 +274,7 @@
     "card_added": "Tarjeta añadida",
     "card_add_error": "No se pudo añadir la tarjeta",
     "view_btn": "Ver",
+    "view_flash_btn": "Tarjeta",
     "edit_btn": "Editar",
     "delete_btn": "Eliminar",
     "rating_update_error": "No se pudo actualizar la valoración",

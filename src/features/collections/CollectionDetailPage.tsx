@@ -638,7 +638,7 @@ function CardListRow({
   card: Content;
   collectionId: number;
   index: number;
-  onView: (card: Content) => void;
+  onView: (card: Content, mode: "flashcard" | "document") => void;
   onDelete: (id: number) => void;
   layout?: "standard" | "document";
   compact?: boolean;
@@ -669,7 +669,7 @@ function CardListRow({
         layout={layout}
       />
       <div
-        onClick={() => onView(card)}
+        onClick={() => onView(card, "document")}
         className={`sm:w-[75vw] sm:m-auto sm:max-w-full group bg-white dark:bg-gray-800 px-4 py-2.5 flex items-start gap-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer ${ratingBorderClass(card.rate)}`}>
         <div className="flex items-start gap-3 flex-1 min-w-0 ">
           <span className="text-xs text-gray-300 dark:text-gray-600 font-mono mt-0.5 w-5 shrink-0 text-right">
@@ -695,21 +695,26 @@ function CardListRow({
         {/* Desktop: hover buttons */}
         <div
           onClick={(e) => e.stopPropagation()}
-          className="hidden sm:flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+          className="hidden sm:flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
           <button
-            onClick={() => onView(card)}
-            className="text-xs text-gray-400 hover:text-indigo-600 transition-colors px-1.5 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+            onClick={() => onView(card, "document")}
+            className="text-xs text-gray-400 hover:text-indigo-600 transition-colors px-2 py-1 border border-gray-200 hover:border-indigo-400 rounded bg-gray-50 hover:bg-indigo-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-indigo-900/30 dark:hover:border-indigo-500">
             {t("collection_detail.view_btn")}
           </button>
           <button
+            onClick={() => onView(card, "flashcard")}
+            className="text-xs text-gray-400 hover:text-indigo-600 transition-colors px-2 py-1 border border-gray-200 hover:border-indigo-400 rounded bg-gray-50 hover:bg-indigo-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-indigo-900/30 dark:hover:border-indigo-500">
+            {t("collection_detail.view_flash_btn")}
+          </button>
+          <button
             onClick={() => setEditing(true)}
-            className="text-xs text-gray-400 hover:text-indigo-600 transition-colors px-1.5 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+            className="text-xs text-indigo-400 hover:text-indigo-600 transition-colors px-2 py-1 border border-indigo-200 hover:border-indigo-400 rounded bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-900/20 dark:border-indigo-700 dark:hover:bg-indigo-900/40">
             {t("collection_detail.edit_btn")}
           </button>
           <button
             onClick={() => onDelete(card.id)}
             title={t("collection_detail.delete_btn")}
-            className="ml-1 p-1.5 rounded text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors">
+            className="p-1.5 rounded text-red-400 hover:text-red-600 border border-red-200 hover:border-red-400 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:border-red-700 dark:hover:bg-red-900/40 transition-colors">
             <IoTrashBinOutline className="text-base" />
           </button>
         </div>
@@ -725,10 +730,18 @@ function CardListRow({
               <button
                 onClick={() => {
                   setRowMenuOpen(false);
-                  onView(card);
+                  onView(card, "document");
                 }}
                 className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                 {t("collection_detail.view_btn")}
+              </button>
+              <button
+                onClick={() => {
+                  setRowMenuOpen(false);
+                  onView(card, "flashcard");
+                }}
+                className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                {t("collection_detail.view_flash_btn")}
               </button>
               <button
                 onClick={() => {
@@ -764,7 +777,7 @@ function CardItem({
 }: {
   card: Content;
   collectionId: number;
-  onView: (card: Content) => void;
+  onView: (card: Content, mode: "flashcard" | "document") => void;
   onDelete: (id: number) => void;
   layout?: "standard" | "document";
 }) {
@@ -806,7 +819,7 @@ function CardItem({
       />
       {/* <div className="bg-gray-100 dark:bg-gray-900 flex align-center justify-center p-2 rounded-lg"> */}
       <div
-        onClick={() => onView(card)}
+        // onClick={() => onView(card)}
         className={`justify-start bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg p-4 flex flex-col gap-3 hover:border-indigo-200 dark:hover:border-indigo-700 transition-colors group cursor-pointer ${ratingBorderClass(card.rate)}`}>
         <div className="sm:flex sm:items-start sm:gap-3">
           <div className="sm:flex-1 sm:min-w-0">
@@ -851,20 +864,25 @@ function CardItem({
           </div>
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+            className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
             <button
-              onClick={() => onView(card)}
-              className="text-xs text-gray-400 hover:text-indigo-600 transition-colors">
+              onClick={() => onView(card, "flashcard")}
+              className="text-xs text-gray-400 hover:text-indigo-600 transition-colors px-2 py-1 -my-1 border border-gray-200 hover:border-indigo-400 rounded bg-gray-50 hover:bg-indigo-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-indigo-900/30 dark:hover:border-indigo-500">
+              {t("collection_detail.view_flash_btn")}
+            </button>
+            <button
+              onClick={() => onView(card, "document")}
+              className="text-xs text-gray-400 hover:text-indigo-600 transition-colors px-2 py-1 -my-1 border border-gray-200 hover:border-indigo-400 rounded bg-gray-50 hover:bg-indigo-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-indigo-900/30 dark:hover:border-indigo-500">
               {t("collection_detail.view_btn")}
             </button>
             <button
               onClick={() => setEditing(true)}
-              className="text-xs text-indigo-400 hover:text-indigo-600 transition-colors">
+              className="text-xs text-indigo-400 hover:text-indigo-600 transition-colors px-2 py-1 -my-1 border border-indigo-200 hover:border-indigo-400 rounded bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-900/20 dark:border-indigo-700 dark:hover:bg-indigo-900/40">
               {t("collection_detail.edit_btn")}
             </button>
             <button
               onClick={() => onDelete(card.id)}
-              className="text-xs text-red-400 hover:text-red-600 transition-colors">
+              className="text-xs text-red-400 hover:text-red-600 transition-colors px-2 py-1 -my-1 border border-red-200 hover:border-red-400 rounded bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:border-red-700 dark:hover:bg-red-900/40">
               {t("collection_detail.delete_btn")}
             </button>
           </div>
@@ -886,7 +904,7 @@ function CardItemCompact({
 }: {
   card: Content;
   collectionId: number;
-  onView: (card: Content) => void;
+  onView: (card: Content, mode: "flashcard" | "document") => void;
   onDelete: (id: number) => void;
   layout?: "standard" | "document";
 }) {
@@ -927,8 +945,17 @@ function CardItemCompact({
         layout={layout}
       />
       <div
-        onClick={() => onView(card)}
+        // onClick={() => onView(card)}
         className={`relative justify-between bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg p-3 flex flex-col gap-2 hover:border-indigo-200 dark:hover:border-indigo-700 transition-colors group cursor-pointer ${ratingBorderClass(card.rate)}`}>
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+          <button
+            onClick={() => onView(card, "flashcard")}
+            className="text-xs text-gray-400 hover:text-indigo-600 transition-colors px-2 py-0.5 border border-gray-200 hover:border-indigo-400 rounded bg-gray-50 hover:bg-indigo-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-indigo-900/30 dark:hover:border-indigo-500">
+            {t("collection_detail.view_flash_btn")}
+          </button>
+        </div>
         <div className="sm:flex sm:items-start sm:gap-2">
           <div className="sm:flex-1 sm:min-w-0">
             <p className="text-xs text-gray-400 mb-0.5">{t("collection_detail.question_label")}</p>
@@ -979,21 +1006,21 @@ function CardItemCompact({
           </div>
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+            className="flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
             <button
-              onClick={() => onView(card)}
-              className="text-xs text-gray-400 hover:text-indigo-600 transition-colors">
-              {t("collection_detail.view_btn")}
+              onClick={() => onDelete(card.id)}
+              className="text-xs text-red-400 hover:text-red-600 transition-colors px-2 py-1 -my-1 border border-red-200 hover:border-red-400 rounded bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:border-red-700 dark:hover:bg-red-900/40">
+              {t("collection_detail.delete_btn")}
             </button>
             <button
               onClick={() => setEditing(true)}
-              className="text-xs text-indigo-400 hover:text-indigo-600 transition-colors">
+              className="text-xs text-indigo-400 hover:text-indigo-600 transition-colors px-2 py-1 -my-1 border border-indigo-200 hover:border-indigo-400 rounded bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-900/20 dark:border-indigo-700 dark:hover:bg-indigo-900/40">
               {t("collection_detail.edit_btn")}
             </button>
             <button
-              onClick={() => onDelete(card.id)}
-              className="text-xs text-red-400 hover:text-red-600 transition-colors">
-              {t("collection_detail.delete_btn")}
+              onClick={() => onView(card, "document")}
+              className="text-xs text-gray-400 hover:text-indigo-600 transition-colors px-2 py-1 -my-1 border border-gray-200 hover:border-indigo-400 rounded bg-gray-50 hover:bg-indigo-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-indigo-900/30 dark:hover:border-indigo-500">
+              {t("collection_detail.view_btn")}
             </button>
           </div>
         </div>
@@ -1046,7 +1073,10 @@ export function CollectionDetailPage() {
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const [addingCard, setAddingCard] = useState(false);
-  const [viewCard, setViewCard] = useState<Content | null>(null);
+  const [viewCard, setViewCard] = useState<{ card: Content; mode: "flashcard" | "document" } | null>(null);
+  function handleViewCard(card: Content, mode: "flashcard" | "document") {
+    setViewCard({ card, mode });
+  }
   const [pasteOpen, setPasteOpen] = useState(false);
   const [fileOpen, setFileOpen] = useState(false);
   const [reorgMode, setReorgMode] = useState(false);
@@ -1812,7 +1842,7 @@ export function CollectionDetailPage() {
               key={card.id}
               card={card}
               collectionId={collectionId}
-              onView={setViewCard}
+              onView={handleViewCard}
               onDelete={handleDelete}
               layout={collection?.layout}
             />
@@ -1829,7 +1859,7 @@ export function CollectionDetailPage() {
               key={card.id}
               card={card}
               collectionId={collectionId}
-              onView={setViewCard}
+              onView={handleViewCard}
               onDelete={handleDelete}
               layout={collection?.layout}
             />
@@ -1844,7 +1874,7 @@ export function CollectionDetailPage() {
               card={card}
               collectionId={collectionId}
               index={idx + 1}
-              onView={setViewCard}
+              onView={handleViewCard}
               onDelete={handleDelete}
               layout={collection?.layout}
               compact={compact}
@@ -2025,8 +2055,13 @@ export function CollectionDetailPage() {
       <FileImportModal open={fileOpen} onClose={() => setFileOpen(false)} collectionId={collectionId} />
 
       {/* Card preview modal */}
-      <Modal open={!!viewCard} onClose={() => setViewCard(null)} closeBtn size="xxl" mobileFullscreen noScroll>
-        {viewCard && <FlashCardPreview card={viewCard} collectionId={collectionId} layout={collection?.layout} />}
+      <Modal
+        open={!!viewCard}
+        onClose={() => {
+          setViewCard(null);
+        }}
+        size="xxl">
+        {viewCard && <FlashCardPreview card={viewCard.card} collectionId={collectionId} viewMode={viewCard.mode} />}
       </Modal>
 
       {/* FAB — mobile only */}
