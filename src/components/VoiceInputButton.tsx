@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useUserSettings } from "@/hooks/useUserSettings";
 import { ALL_SPEECH_LANGS, type LangCode } from "@/lib/userSettings";
+import { MdArrowDropDown, MdMic, MdMicOff, MdStop, MdVolumeDown } from "react-icons/md";
 
 interface Props {
   onResult: (text: string) => void;
@@ -153,9 +154,8 @@ export function VoiceInputButton({ onResult, onLangChange, defaultLang, speakTex
             speaking
               ? "border-indigo-400 dark:border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300"
               : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-700"
-          }`}
-        >
-          {speaking ? (
+          }`}>
+          {/* {speaking ? (
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
               <rect x="6" y="6" width="12" height="12" rx="1.5" />
             </svg>
@@ -163,7 +163,8 @@ export function VoiceInputButton({ onResult, onLangChange, defaultLang, speakTex
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
             </svg>
-          )}
+          )} */}
+          {speaking ? <MdStop size={16} /> : <MdVolumeDown size={16} />}
         </button>
       )}
 
@@ -173,8 +174,7 @@ export function VoiceInputButton({ onResult, onLangChange, defaultLang, speakTex
           recording
             ? "border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-900/20"
             : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800"
-        }`}
-      >
+        }`}>
         {/* Mic icon */}
         <button
           type="button"
@@ -184,17 +184,8 @@ export function VoiceInputButton({ onResult, onLangChange, defaultLang, speakTex
             recording
               ? "text-red-500 dark:text-red-400 animate-pulse"
               : "text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400"
-          }`}
-        >
-          {recording ? (
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3 3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z" />
-            </svg>
-          ) : (
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" />
-            </svg>
-          )}
+          }`}>
+          {recording ? <MdMicOff size={18} /> : <MdMic size={18} />}
         </button>
 
         {/* Divider */}
@@ -203,23 +194,25 @@ export function VoiceInputButton({ onResult, onLangChange, defaultLang, speakTex
         {/* Language selector trigger */}
         <button
           type="button"
-          onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
-          className={`inline-flex items-center gap-0.5 px-1.5 h-7 text-xs font-medium transition-colors shrink-0 ${
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen((v) => !v);
+          }}
+          className={`inline-flex items-center gap-0.5 px-1.5 h-7 text-lg sm:text-xs font-medium transition-colors shrink-0 ${
             recording
               ? "text-red-500 dark:text-red-400"
               : "text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400"
-          }`}
-        >
+          }`}>
           {displayLabel}
-          <svg
+          <MdArrowDropDown size={16} className="transition-transform duration-150" />
+          {/* <svg
             width="10"
             height="10"
             viewBox="0 0 24 24"
             fill="currentColor"
-            className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
-          >
+            className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}>
             <path d="M7 10l5 5 5-5z" />
-          </svg>
+          </svg> */}
         </button>
       </div>
 
@@ -235,8 +228,7 @@ export function VoiceInputButton({ onResult, onLangChange, defaultLang, speakTex
                 lang === code
                   ? "text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30 font-semibold"
                   : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
-              }`}
-            >
+              }`}>
               {label}
             </button>
           ))}

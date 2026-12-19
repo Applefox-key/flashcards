@@ -109,6 +109,7 @@ export function GamePage() {
   };
 
   const btnBase = "text-xs border rounded px-2.5 py-1 transition-colors";
+  const drawerBtnBase = "text-lg border rounded px-3.5 py-1.5 transition-colors";
   const btnActive =
     "bg-indigo-50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-700 text-indigo-600 dark:text-indigo-400";
   const btnInactive =
@@ -294,12 +295,12 @@ export function GamePage() {
         {/* Direction */}
         {type !== "pairs" && (
           <div>
-            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+            <p className="text-base font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
               {t("game_page.section_direction")}
             </p>
             <button
               onClick={handleToggleAnswerFirst}
-              className={`${btnBase} ${answerFirst ? btnActive : btnInactive} flex items-center gap-1.5`}>
+              className={`${drawerBtnBase} ${answerFirst ? btnActive : btnInactive} flex items-center gap-1.5`}>
               <span className="opacity-60">{t("game_page.section_direction")}:</span>
               {directionLabel}
             </button>
@@ -308,7 +309,7 @@ export function GamePage() {
 
         {/* Difficulty */}
         <div>
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+          <p className="text-base font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
             {t("game_page.section_difficulty")}
           </p>
           <DifficultyFilter value={rateFilter} onChange={handleFilterChange} inline />
@@ -317,7 +318,7 @@ export function GamePage() {
         {/* Mode — parts / write / test */}
         {["parts", "write", "test"].includes(type) && (
           <div>
-            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+            <p className="text-base font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
               {t("game_page.section_mode")}
             </p>
             <GameModeSelect
@@ -336,7 +337,7 @@ export function GamePage() {
         {/* Mode — flashcard only */}
         {type === "flashcard" && (
           <div>
-            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+            <p className="text-base font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
               {t("game_page.section_mode")}
             </p>
 
@@ -356,13 +357,13 @@ export function GamePage() {
         {/* Shuffle — flashcard only */}
         {type === "flashcard" && (
           <div>
-            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+            <p className="text-base font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
               {t("game_page.section_card_order")}
             </p>
             <button
               key={shuffleCount}
               onClick={handleShuffle}
-              className={`${btnBase} ${btnInactive} ${shuffleCount > 0 ? "btn-shake" : ""}`}>
+              className={`${drawerBtnBase} ${btnInactive} ${shuffleCount > 0 ? "btn-shake" : ""}`}>
               {t("game_page.shuffle")}
             </button>
           </div>
@@ -371,11 +372,11 @@ export function GamePage() {
         {/* Speed — timed only */}
         {type === "timed" && (
           <div>
-            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+            <p className="text-base font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
               {t("game_page.section_speed")}
             </p>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap w-12">{timedDelay}s</span>
+              <span className="text-lg text-gray-500 dark:text-gray-400 whitespace-nowrap w-14">{timedDelay}s</span>
               <input
                 type="range"
                 min={0.5}

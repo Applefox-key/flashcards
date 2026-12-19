@@ -33,17 +33,17 @@ export function GameModeSelect<T extends string>({ value, onChange, options, pre
     <button
       key={opt.value}
       onClick={() => { onChange(opt.value); if (!inline) setOpen(false); }}
-      className={`w-full text-left px-3 py-2.5 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-b-0 ${
+      className={`w-full text-left px-4 py-3 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-b-0 ${
         opt.value === value
           ? "bg-indigo-50/60 dark:bg-indigo-900/20"
           : "hover:bg-gray-50 dark:hover:bg-gray-700/60"
       }`}>
-      <p className={`text-xs font-semibold ${
+      <p className={`text-lg font-semibold ${
         opt.value === value ? "text-indigo-600 dark:text-indigo-400" : "text-gray-700 dark:text-gray-200"
       }`}>
         {t(opt.labelKey)}
       </p>
-      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
+      <p className="text-base text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
         {t(opt.descKey)}
       </p>
     </button>

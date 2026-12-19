@@ -224,7 +224,8 @@ export function WriteGame({
         <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
           {mode !== "oneshot" ? (
             <span>
-              {Math.round(Math.max(0, (DEFAULT_PROB - (probs[current.id] ?? DEFAULT_PROB)) / (DEFAULT_PROB - 1)) * 100)}%
+              {Math.round(Math.max(0, (DEFAULT_PROB - (probs[current.id] ?? DEFAULT_PROB)) / (DEFAULT_PROB - 1)) * 100)}
+              %
             </span>
           ) : (
             <span>
@@ -267,7 +268,7 @@ export function WriteGame({
             onKeyDown={handleKeyDown}
             placeholder={t("write_game.input_placeholder")}
             rows={3}
-            className="w-full border-2 border-gray-300 dark:border-gray-600 rounded-xl px-4 py-3 text-sm resize-none focus:outline-none focus:border-indigo-400 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+            className="w-full border-2 border-gray-300 dark:border-gray-600 rounded-xl px-4 py-3 text-lg sm:text-sm resize-none focus:outline-none focus:border-indigo-400 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
           />
         )}
 
@@ -319,7 +320,7 @@ export function WriteGame({
           <div className="flex gap-2">
             <button
               onClick={handleHint}
-              className="text-sm px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
+              className="text-lg sm:text-sm p-1 sm:px-3 sm:py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
               {t("write_game.hint_btn")}
             </button>
             <VoiceInputButton
@@ -329,7 +330,7 @@ export function WriteGame({
             <button
               onClick={handleCheck}
               disabled={!input.trim()}
-              className="flex-1 bg-indigo-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-indigo-700 disabled:opacity-40 transition-colors">
+              className="flex-1 bg-indigo-600 text-white rounded-lg py-2 text-lg sm:text-sm font-medium hover:bg-indigo-700 disabled:opacity-40 transition-colors">
               {t("write_game.check_btn")}
             </button>
           </div>

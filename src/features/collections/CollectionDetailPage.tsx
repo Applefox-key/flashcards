@@ -35,7 +35,16 @@ import { IoTrashBinOutline } from "react-icons/io5";
 import { BsGridFill } from "react-icons/bs";
 import { SideDrawer } from "@/components/SideDrawer";
 import { FaInfo } from "react-icons/fa6";
-import { MdOutlineSortByAlpha } from "react-icons/md";
+import {
+  MdOutlineSortByAlpha,
+  MdOutlineEdit,
+  MdOutlineBarChart,
+  MdSwapVert,
+  MdContentPaste,
+  MdUpload,
+  MdDownload,
+  MdDeleteSweep,
+} from "react-icons/md";
 import { RiSortAlphabetAsc, RiSortAlphabetDesc } from "react-icons/ri";
 import { LuWrapText } from "react-icons/lu";
 import { TbCameraPlus } from "react-icons/tb";
@@ -246,9 +255,14 @@ function EditCardModal({
 
         {/* old */}
         <div className="border border-gray-200 dark:border-gray-600 rounded-xl p-1 border-l-[5px] border-l-teal-500 dark:border-l-teal-500 focus-within:ring-1 focus-within:ring-teal-400 ">
-          <div className="flex items-center justify-between mb-1">
+          <div className="flex items-center justify-between mb-1 ">
             <label className="text-xs text-gray-400">{t("collection_detail.question_label")}</label>
-            <VoiceInputButton onResult={setQuestion} onLangChange={setQuestionLang} speakText={question} />
+            <VoiceInputButton
+              onResult={setQuestion}
+              onLangChange={setQuestionLang}
+              speakText={question}
+              className="p-[2px] bg-gray-200 dark:bg-gray-900 rounded border border-gray-200 dark:border-gray-700"
+            />
           </div>
           <div className={`flex gap-2 ${isDoc ? "flex-col" : "flex-row"}`}>
             {!isDoc && (
@@ -275,7 +289,7 @@ function EditCardModal({
         <div className="border border-gray-200 dark:border-gray-600 rounded-lg p-1  border-l-[5px] border-l-violet-500 dark:border-l-violet-500 focus-within:ring-1 focus-within:ring-violet-400 ">
           <div className="flex items-center justify-between mb-1 ">
             <label className="text-xs text-gray-400">{t("collection_detail.answer_label")}</label>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 p-[2px] bg-gray-200 dark:bg-gray-900 rounded border border-gray-200 dark:border-gray-700">
               <TranslateButton
                 sourceText={question}
                 srcLang={questionLang}
@@ -469,7 +483,7 @@ function AddCardForm({
       </div>
       {/* Answer */}
       <div className="border border-gray-200 dark:border-gray-600 rounded-xl p-1 border-l-[5px] border-l-violet-500 dark:border-l-violet-500">
-        <div className="flex items-center justify-between mb-1">
+        <div className="flex items-center justify-between mb-1 ">
           <label className="text-xs text-gray-400">{t("collection_detail.answer_label")}</label>
 
           <div className="flex items-center gap-1">
@@ -686,7 +700,7 @@ function CardListRow({
             </span>
             {card.note && (
               <span
-                className={`sm:col-span-2 text-xs text-gray-400 bg-amber-100 dark:bg-gray-900 dark:text-grey-400 t w-fit max-w-full ms-5 italic ${compact ? " truncate" : " whitespace-pre-wrap"}`}>
+                className={`sm:col-span-2 text-xs w-fit max-w-full ms-5 italic ${cardNoteClass(card.rate)} ${compact ? " truncate" : " whitespace-pre-wrap"}`}>
                 {highlightNote(card.note, card.question, card.answer)}
               </span>
             )}
@@ -1297,9 +1311,7 @@ export function CollectionDetailPage() {
                     {/* Split button: left = Edit collection, right = dropdown */}
                     <Link to={`/collections/${id}/stats`} title={t("stats.title")}>
                       <Button className="rounded-lg" size="sm" variant="secondary">
-                        <svg viewBox="0 0 24 24" className="w-4 h-4 mr-1.5" fill="currentColor">
-                          <path d="M3 3h2v18H3V3zm4 9h2v9H7v-9zm4-5h2v14h-2V7zm4 3h2v11h-2V10zm4-6h2v17h-2V4z" />
-                        </svg>
+                        <MdOutlineBarChart className="w-4 h-4 mr-1.5" />
                         {t("stats.title")}
                       </Button>
                     </Link>{" "}
@@ -1363,7 +1375,8 @@ export function CollectionDetailPage() {
                                       setPasteOpen(true);
                                     }}
                                     className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                                    <span className="text-gray-400">⎘</span> {t("collection_detail.paste_list_btn")}
+                                    <MdContentPaste className="w-4 h-4 text-gray-400" />{" "}
+                                    {t("collection_detail.paste_list_btn")}
                                   </button>
                                   <button
                                     onClick={() => {
@@ -1371,7 +1384,8 @@ export function CollectionDetailPage() {
                                       setFileOpen(true);
                                     }}
                                     className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                                    <span className="text-gray-400">↑</span> {t("collection_detail.import_file_btn")}
+                                    <MdUpload className="w-4 h-4 text-gray-400" />{" "}
+                                    {t("collection_detail.import_file_btn")}
                                   </button>
                                 </div>
                               )}
@@ -1388,7 +1402,7 @@ export function CollectionDetailPage() {
                                 setReorgMode(true);
                               }}
                               className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                              <span className="text-gray-400">⇅</span> {t("collection_detail.reorganize_btn")}
+                              <MdSwapVert className="w-4 h-4 text-gray-400" /> {t("collection_detail.reorganize_btn")}
                             </button>
                           )}
                           {cards.length > 0 && (
@@ -1398,7 +1412,7 @@ export function CollectionDetailPage() {
                                 handleExport();
                               }}
                               className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                              <span className="text-gray-400">↓</span> {t("collection_detail.export_btn")}
+                              <MdDownload className="w-4 h-4 text-gray-400" /> {t("collection_detail.export_btn")}
                             </button>
                           )}
                           <div className="border-t border-gray-100 dark:border-gray-700 my-0.5" />
@@ -1410,7 +1424,8 @@ export function CollectionDetailPage() {
                               }}
                               disabled={deleteAllCards.isPending}
                               className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-40">
-                              <span className="text-red-300">✕</span> {t("collection_detail.clear_cards_btn")}
+                              <MdDeleteSweep className="w-4 h-4 text-red-300" />{" "}
+                              {t("collection_detail.clear_cards_btn")}
                             </button>
                           )}
                           <button
@@ -1420,9 +1435,7 @@ export function CollectionDetailPage() {
                             }}
                             disabled={deleteCollection.isPending}
                             className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-40">
-                            <span className="text-red-300">
-                              <IoTrashBinOutline />
-                            </span>{" "}
+                            <IoTrashBinOutline className="w-4 h-4 text-red-300" />
                             {t("collection_detail.delete_btn_short")}
                           </button>
                         </div>
@@ -1450,24 +1463,22 @@ export function CollectionDetailPage() {
                 •••
               </button>
               {mobileMenuOpen && (
-                <div className="absolute right-0 top-full mt-1 z-50 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg min-w-[220px] py-1">
+                <div className="absolute right-0 top-full mt-1 z-50 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg min-w-[250px] py-1.5">
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       navigate(`/collections/${id}/edit`);
                     }}
-                    className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                    <span className="text-xs text-gray-400">✏</span> {t("collection_detail.edit_collection_btn")}
+                    className="flex items-center gap-2 w-full px-5 py-3 text-base text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <MdOutlineEdit className="w-6 h-6 text-gray-400" /> {t("collection_detail.edit_collection_btn")}
                   </button>
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       navigate(`/collections/${id}/stats`);
                     }}
-                    className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-gray-400" fill="currentColor">
-                      <path d="M3 3h2v18H3V3zm4 9h2v9H7v-9zm4-5h2v14h-2V7zm4 3h2v11h-2V10zm4-6h2v17h-2V4z" />
-                    </svg>
+                    className="flex items-center gap-2 w-full px-5 py-3 text-base text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <MdOutlineBarChart className="w-6 h-6 text-gray-400" />
                     {t("stats.title")}
                   </button>
                   {cards.length > 1 && (
@@ -1476,8 +1487,8 @@ export function CollectionDetailPage() {
                         setMobileMenuOpen(false);
                         setReorgMode(true);
                       }}
-                      className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                      <span className="text-xs text-gray-400">⇅</span> {t("collection_detail.reorganize_btn")}
+                      className="flex items-center gap-2 w-full px-5 py-3 text-base text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                      <MdSwapVert className="w-6 h-6 text-gray-400" /> {t("collection_detail.reorganize_btn")}
                     </button>
                   )}
                   <button
@@ -1485,16 +1496,16 @@ export function CollectionDetailPage() {
                       setMobileMenuOpen(false);
                       setPasteOpen(true);
                     }}
-                    className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                    <span className="text-xs text-gray-400">⎘</span> {t("collection_detail.paste_list_btn")}
+                    className="flex items-center gap-2 w-full px-5 py-3 text-base text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <MdContentPaste className="w-6 h-6 text-gray-400" /> {t("collection_detail.paste_list_btn")}
                   </button>
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       setFileOpen(true);
                     }}
-                    className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                    <span className="text-xs text-gray-400">↑</span> {t("collection_detail.import_file_btn")}
+                    className="flex items-center gap-2 w-full px-5 py-3 text-base text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <MdUpload className="w-6 h-6 text-gray-400" /> {t("collection_detail.import_file_btn")}
                   </button>
                   {cards.length > 0 && (
                     <button
@@ -1502,8 +1513,8 @@ export function CollectionDetailPage() {
                         setMobileMenuOpen(false);
                         handleExport();
                       }}
-                      className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                      <span className="text-xs text-gray-400">↓</span> {t("collection_detail.export_cards_btn")}
+                      className="flex items-center gap-2 w-full px-5 py-3 text-base text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                      <MdDownload className="w-6 h-6 text-gray-400" /> {t("collection_detail.export_cards_btn")}
                     </button>
                   )}
                   <div className="border-t border-gray-100 dark:border-gray-700 my-1" />
@@ -1514,8 +1525,8 @@ export function CollectionDetailPage() {
                         handleDeleteAllCards();
                       }}
                       disabled={deleteAllCards.isPending}
-                      className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-red-400 hover:bg-red-50 transition-colors disabled:opacity-40">
-                      <span className="text-xs text-red-300">✕</span> {t("collection_detail.clear_cards_btn")}
+                      className="flex items-center gap-2 w-full px-5 py-3 text-base text-red-400 hover:bg-red-50 transition-colors disabled:opacity-40">
+                      <MdDeleteSweep className="w-6 h-6 text-red-300" /> {t("collection_detail.clear_cards_btn")}
                     </button>
                   )}
                   <button
@@ -1524,10 +1535,8 @@ export function CollectionDetailPage() {
                       handleDeleteCollection();
                     }}
                     disabled={deleteCollection.isPending}
-                    className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-red-400 hover:bg-red-50 transition-colors disabled:opacity-40">
-                    <span className="text-xs text-red-300">
-                      <IoTrashBinOutline />
-                    </span>{" "}
+                    className="flex items-center gap-2 w-full px-5 py-3 text-base text-red-400 hover:bg-red-50 transition-colors disabled:opacity-40">
+                    <IoTrashBinOutline className="w-6 h-6 text-red-300" />
                     {t("collection_detail.delete_collection_btn")}
                   </button>
                 </div>
@@ -1916,24 +1925,24 @@ export function CollectionDetailPage() {
         {!isLoading && (
           <>
             <div>
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+              <p className="text-lg font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
                 {t("collection_detail.drawer_details")}
               </p>
 
-              <div className="flex flex-col flex-wrap gap-2">
+              <div className="flex flex-col flex-wrap gap-3">
                 {collection?.category && (
-                  <span className="text-xs uppercase bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 rounded-full px-2 py-0.5">
+                  <span className="text-lg uppercase bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 rounded-full px-3 py-1">
                     {t("category_collections.category_label")}{" "}
                     {typeof collection.category === "object"
                       ? (collection.category as Category).name
                       : (collection.category as unknown as string)}
                   </span>
                 )}{" "}
-                <span className="text-xs bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 rounded-full px-2 py-0.5">
+                <span className="text-lg bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 rounded-full px-3 py-1">
                   {t("collection_detail.card", { count: cards.length })}
                 </span>
                 <span
-                  className={`text-xs px-2 py-0.5 rounded-full ${
+                  className={`text-lg px-3 py-1 rounded-full ${
                     collection?.layout === "document"
                       ? "bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-400 border border-teal-200 dark:border-teal-800"
                       : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
@@ -1946,10 +1955,10 @@ export function CollectionDetailPage() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+              <p className="text-lg font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
                 {t("collection_detail.drawer_settings")}
               </p>
-              <div className="flex flex-wrap gap-2 flex-col">
+              <div className="flex flex-wrap gap-3 flex-col">
                 <button
                   onClick={() =>
                     togglePublic.mutate(
@@ -1958,7 +1967,7 @@ export function CollectionDetailPage() {
                     )
                   }
                   disabled={togglePublic.isPending}
-                  className={`text-xs px-2.5 py-1 rounded-full border transition-colors disabled:opacity-40 ${
+                  className={`text-lg px-3 py-1.5 rounded-full border transition-colors disabled:opacity-40 ${
                     collection?.isPublic
                       ? "bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800"
                       : "bg-gray-50 dark:bg-gray-700 text-gray-400 border-gray-200 dark:border-gray-600"
@@ -1975,7 +1984,7 @@ export function CollectionDetailPage() {
                     )
                   }
                   disabled={toggleFavorite.isPending}
-                  className={`text-xs px-2.5 py-1 rounded-full border transition-colors disabled:opacity-40 ${
+                  className={`text-lg px-3 py-1.5 rounded-full border transition-colors disabled:opacity-40 ${
                     collection?.isFavorite
                       ? "bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800"
                       : "bg-gray-50 dark:bg-gray-700 text-gray-400 border-gray-200 dark:border-gray-600"
@@ -1989,28 +1998,28 @@ export function CollectionDetailPage() {
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+                <p className="text-lg font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                   {t("collection_detail.drawer_tags")}
                 </p>
                 {!editingTags && (
                   <button
                     onClick={() => setEditingTags(true)}
-                    className="text-xs text-indigo-400 hover:text-indigo-600 transition-colors">
+                    className="text-lg text-indigo-400 hover:text-indigo-600 transition-colors">
                     {t("collection_detail.edit_btn")}
                   </button>
                 )}
               </div>
               {!editingTags ? (
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {collectionTags.map((tag) => (
                     <span
                       key={tag.id}
-                      className="text-xs bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-700 px-1.5 py-0.5 rounded-full">
+                      className="text-lg bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-700 px-2.5 py-1 rounded-full">
                       {tag.name}
                     </span>
                   ))}
                   {collectionTags.length === 0 && (
-                    <span className="text-xs text-gray-300 dark:text-gray-600">{t("collection_detail.no_tags")}</span>
+                    <span className="text-sm text-gray-300 dark:text-gray-600">{t("collection_detail.no_tags")}</span>
                   )}
                 </div>
               ) : (
@@ -2022,7 +2031,7 @@ export function CollectionDetailPage() {
                         setEditingTags(false);
                         setEditedTagIds(null);
                       }}
-                      className="text-xs px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                      className="text-sm px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                       {t("collection_detail.cancel_btn")}
                     </button>
                     <button
@@ -2039,7 +2048,7 @@ export function CollectionDetailPage() {
                         )
                       }
                       disabled={setCollectionTags.isPending}
-                      className="text-xs px-3 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors">
+                      className="text-sm px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors">
                       {t("collection_detail.save_btn")}
                     </button>
                   </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useUserSettings } from "@/hooks/useUserSettings";
 import { ALL_SPEECH_LANGS, type LangCode } from "@/lib/userSettings";
+import { MdStop, MdVolumeDown } from "react-icons/md";
 
 interface Props {
   text: string;
@@ -23,7 +24,12 @@ export function SpeakButton({ text, className = "" }: Props) {
     setLang(speechLangs[0] ?? "");
   }, [speechLangs.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => () => { window.speechSynthesis?.cancel(); }, []);
+  useEffect(
+    () => () => {
+      window.speechSynthesis?.cancel();
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -75,8 +81,7 @@ export function SpeakButton({ text, className = "" }: Props) {
           speaking
             ? "border-indigo-400 dark:border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20"
             : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800"
-        }`}
-      >
+        }`}>
         {/* Speaker icon */}
         <button
           type="button"
@@ -87,9 +92,8 @@ export function SpeakButton({ text, className = "" }: Props) {
             speaking
               ? "text-indigo-600 dark:text-indigo-300"
               : "text-gray-400 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400"
-          }`}
-        >
-          {speaking ? (
+          }`}>
+          {/* {speaking ? (
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
               <rect x="6" y="6" width="12" height="12" rx="1.5" />
             </svg>
@@ -97,7 +101,8 @@ export function SpeakButton({ text, className = "" }: Props) {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
             </svg>
-          )}
+          )} */}
+          {speaking ? <MdStop size={16} /> : <MdVolumeDown size={16} />}
         </button>
 
         {/* Divider */}
@@ -106,21 +111,22 @@ export function SpeakButton({ text, className = "" }: Props) {
         {/* Language selector trigger */}
         <button
           type="button"
-          onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen((v) => !v);
+          }}
           className={`inline-flex items-center gap-0.5 px-1.5 h-7 text-xs font-medium transition-colors shrink-0 ${
             speaking
               ? "text-indigo-600 dark:text-indigo-300"
               : "text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400"
-          }`}
-        >
+          }`}>
           {displayLabel}
           <svg
             width="10"
             height="10"
             viewBox="0 0 24 24"
             fill="currentColor"
-            className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
-          >
+            className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}>
             <path d="M7 10l5 5 5-5z" />
           </svg>
         </button>
@@ -138,8 +144,7 @@ export function SpeakButton({ text, className = "" }: Props) {
                 lang === code
                   ? "text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30 font-semibold"
                   : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
-              }`}
-            >
+              }`}>
               {label}
             </button>
           ))}

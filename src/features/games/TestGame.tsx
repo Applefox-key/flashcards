@@ -198,7 +198,7 @@ export function TestGame({
   }
 
   const progressCounter = (
-    <div className="flex items-center justify-between pl-8 sm:pl-0 text-sm text-gray-500 dark:text-gray-400">
+    <div className="flex items-center justify-between pl-8 sm:pl-0 text-md sm:text-sm text-gray-500 dark:text-gray-400">
       {mode !== "oneshot" ? (
         <span>
           {Math.round(Math.max(0, (DEFAULT_PROB - (probs[current.id] ?? DEFAULT_PROB)) / (DEFAULT_PROB - 1)) * 100)}%

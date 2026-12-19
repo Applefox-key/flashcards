@@ -63,4 +63,10 @@ export const authApi = {
   setNewPassword: async (password: string, resetToken: string): Promise<void> => {
     await apiClient.patch('/resetpassword', { password, resetToken })
   },
+
+  /** POST /users/api-token — regenerate and return a new API token */
+  regenerateApiToken: async (): Promise<string> => {
+    const res = await apiClient.post('/users/api-token')
+    return res.data.api_token as string
+  },
 }

@@ -82,7 +82,7 @@ export function SideDrawer({
         </button>
 
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700 shrink-0">
-          <span className="font-semibold text-sm text-gray-800 dark:text-gray-100 truncate">{title}</span>
+          <span className="font-semibold text-lg text-gray-800 dark:text-gray-100 truncate">{title}</span>
           <button
             onClick={onClose}
             className="p-1 shrink-0 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors rounded-md">

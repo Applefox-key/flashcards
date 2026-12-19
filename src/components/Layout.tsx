@@ -313,23 +313,25 @@ export function Layout() {
         {/* Sidebar — full-screen on mobile, narrow panel on desktop */}
         {sidebarOpen && (
           <aside className="fixed inset-0 z-[55] flex flex-col sm:relative sm:inset-auto sm:z-auto sm:w-56 sm:shrink-0 bg-white dark:bg-gray-800 sm:border-r border-gray-200 dark:border-gray-700">
-            <div className="flex-1 overflow-y-auto p-4">
-              <p className="text-xs font-semibold text-gray-400 uppercase mb-2">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-4">
+              {/* <p className="text-base sm:text-xs font-semibold text-gray-400 uppercase mb-3 sm:mb-2">
                 <span className="inline-flex w-2 h-2 rounded-full bg-indigo-500 shrink-0 mr-1" />
                 {t("layout.navigation")}
-              </p>{" "}
+              </p>{" "} */}
               <nav className="flex flex-col gap-1">
-                <div className="flex items-center justify-between py-1">
-                  <span className="text-sm text-gray-700 dark:text-gray-300">{t("layout.theme")}</span>
+                <div className="flex items-center justify-between py-2 sm:py-1">
+                  <span className="text-lg sm:text-sm text-gray-700 dark:text-gray-300">{t("layout.theme")}</span>
                   <DarkModeToggle />
                 </div>
                 {/* Language picker */}
-                <div className="flex items-center justify-between py-1 gap-2">
-                  <span className="text-sm text-gray-700 dark:text-gray-300 shrink-0">{t("layout.language")}</span>
+                <div className="flex items-center justify-between py-2 sm:py-1 gap-2">
+                  <span className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 shrink-0">
+                    {t("layout.language")}
+                  </span>
                   <select
                     value={currentLang}
                     onChange={(e) => saveLangUI(e.target.value)}
-                    className="text-xs rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-400 cursor-pointer">
+                    className="text-lg sm:text-xs rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-2 sm:px-1.5 py-1 sm:py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-400 cursor-pointer">
                     {UI_LANGS.map((lang) => (
                       <option key={lang.code} value={lang.code}>
                         {lang.label}
@@ -338,62 +340,65 @@ export function Layout() {
                   </select>
                 </div>
                 <div className="border-t border-gray-100 dark:border-gray-700 mt-1 pt-1" />
+                <p className="text-base sm:text-xs font-semibold rounded-tl-[10px] rounded-br-[10px] text-white dark:text-gray-300 bg-indigo-500 dark:bg-indigo-700/50 uppercase mb-3 sm:mb-2 pl-1">
+                  {t("layout.navigation")}
+                </p>{" "}
+                {/* <div className="border-t border-gray-100 dark:border-gray-700 mt-1 pt-1" /> */}
                 <NavLink
                   to="/library"
                   onClick={toggleSidebar}
-                  className="text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-1">
+                  className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-2.5 sm:py-1 pl-4">
                   {t("nav.myLibrary")}
                 </NavLink>{" "}
                 <NavLink
                   to="/library/public"
                   onClick={toggleSidebar}
-                  className="text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-1">
+                  className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-2.5 sm:py-1 pl-4">
                   {t("nav.publicLibrary")}
                 </NavLink>{" "}
                 <div className="border-t border-gray-100 dark:border-gray-700 mt-1 pt-1" />
                 <NavLink
                   to="/categories"
                   onClick={toggleSidebar}
-                  className="text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-1">
+                  className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-2.5 sm:py-1 pl-4">
                   {t("nav.categories")}
                 </NavLink>
                 <NavLink
                   to="/tags"
                   onClick={toggleSidebar}
-                  className="text-sm text-gray-700 dark:text-gray-300 hover:text-violet-600 dark:hover:text-violet-400 py-1">
+                  className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-violet-600 dark:hover:text-violet-400 py-2.5 sm:py-1 pl-4">
                   {t("nav.tags")}
                 </NavLink>
                 <div className="border-t border-gray-100 dark:border-gray-700 mt-1 pt-1" />
                 <NavLink
                   to="/profile"
                   onClick={toggleSidebar}
-                  className="text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-1">
+                  className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-2.5 sm:py-1 pl-4">
                   {t("nav.profile")}
                 </NavLink>
                 {user?.role === "admin" && (
                   <NavLink
                     to="/admin"
                     onClick={toggleSidebar}
-                    className="text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-1">
+                    className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-2.5 sm:py-1 pl-4">
                     {t("nav.admin")}
                   </NavLink>
                 )}
                 <button
                   onClick={handleLogout}
-                  className="text-sm text-gray-700 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 py-1 text-left transition-colors">
+                  className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 py-2.5 sm:py-1 text-left transition-colors pl-4">
                   {t("nav.logout")}
                 </button>
                 <div className="border-t border-gray-100 dark:border-gray-700 mt-1 pt-1" />
                 <NavLink
                   to="/about"
                   onClick={toggleSidebar}
-                  className="text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-1">
+                  className="text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-2.5 sm:py-1 pl-4">
                   {t("nav.about")}
                 </NavLink>
                 {/* Other tools */}
                 <div className="border-t border-gray-100 dark:border-gray-700 mt-3 pt-3">
-                  <p className="text-xs font-semibold text-gray-400 uppercase mb-2">
-                    <span className="inline-flex w-2 h-2 rounded-full bg-indigo-500 shrink-0 mr-1" />
+                  <p className="text-base sm:text-xs font-semibold rounded-tl-[10px] rounded-br-[10px] text-white dark:text-gray-300 bg-indigo-500 dark:bg-indigo-700/50 uppercase mb-3 sm:mb-2 pl-1">
                     {t("layout.other_tools")}
                   </p>
                   {APPS.filter((app) => !app.current).map((app) => (
@@ -402,8 +407,10 @@ export function Layout() {
                       href={app.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2 py-1.5 text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors no-underline">
-                      <div className="w-5 h-5 rounded flex items-center justify-center shrink-0">{app.icon}</div>
+                      className="flex items-center gap-2 py-2.5 sm:py-1.5 text-lg sm:text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors no-underline pl-4">
+                      <div className="w-6 h-6 sm:w-5 sm:h-5 rounded flex items-center justify-center shrink-0">
+                        {app.icon}
+                      </div>
                       {app.name}
                     </a>
                   ))}
@@ -455,13 +462,13 @@ export function Layout() {
               strokeLinejoin="round">
               <path d="M19 12H5M12 5l-7 7 7 7" />
             </svg>
-            <span className="text-[10px] leading-none font-medium">{t("nav.library")}</span>
+            <span className="text-[14px] leading-none font-medium">{t("nav.library")}</span>
           </button>
           <NavLink
             to={`/play/${location.pathname.split("/").pop()}`}
             className="flex-1 flex flex-col items-center border-t-[5px] border-t-indigo-600 rounded-t-lg  justify-center gap-0.5 py-2.5 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400">
             <PiShootingStarThin className="text-[22px]" />
-            <span className="text-[10px] leading-none font-medium">{t("collection_detail.practice_btn")}</span>
+            <span className="text-[14px] leading-none font-medium">{t("collection_detail.practice_btn")}</span>
           </NavLink>
           <button
             onClick={toggleSidebar}
@@ -479,7 +486,7 @@ export function Layout() {
               <line x1="4" y1="12" x2="20" y2="12" />
               <line x1="4" y1="17" x2="20" y2="17" />
             </svg>
-            <span className="text-[10px] leading-none font-medium">{t("nav.more")}</span>
+            <span className="text-[14px] leading-none font-medium">{t("nav.more")}</span>
           </button>
         </nav>
       ) : !isGamePage && !isCollectionEditPage ? (
@@ -504,7 +511,7 @@ export function Layout() {
               <rect x="2" y="7" width="20" height="14" rx="2" />
               <path d="M16 7V5a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v2" />
             </svg>
-            <span className="text-[10px] leading-none font-medium">{t("nav.library")}</span>
+            <span className="text-[14px] leading-none font-medium">{t("nav.library")}</span>
           </button>
           <button
             onClick={() => {
@@ -525,13 +532,13 @@ export function Layout() {
               <polyline points="2 17 12 22 22 17" />
               <polyline points="2 12 12 17 22 12" />
             </svg>
-            <span className="text-[10px] leading-none font-medium">{t("nav.playlists")}</span>
+            <span className="text-[14px] leading-none font-medium">{t("nav.playlists")}</span>
           </button>
           <NavLink
             to="/categories"
             className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 ${activeSection === "categories" ? "text-indigo-600 dark:text-indigo-400" : "text-gray-400 dark:text-gray-500"}`}>
             <HiOutlineBookmarkSquare className="text-[22px]" strokeWidth="1.8" />
-            <span className="text-[10px] leading-none font-medium">{t("nav.categories")}</span>
+            <span className="text-[14px] leading-none font-medium">{t("nav.categories")}</span>
           </NavLink>
           <button
             onClick={toggleSidebar}
@@ -549,7 +556,7 @@ export function Layout() {
               <line x1="4" y1="12" x2="20" y2="12" />
               <line x1="4" y1="17" x2="20" y2="17" />
             </svg>
-            <span className="text-[10px] leading-none font-medium">{t("nav.more")}</span>
+            <span className="text-[14px] leading-none font-medium">{t("nav.more")}</span>
           </button>
         </nav>
       ) : null}

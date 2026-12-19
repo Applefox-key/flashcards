@@ -7,6 +7,7 @@ export interface User {
   img?: string
   role: 'user' | 'admin'
   settings?: Record<string, unknown>
+  api_token?: string
 }
 
 export interface Category {

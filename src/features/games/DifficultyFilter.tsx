@@ -38,12 +38,12 @@ export function DifficultyFilter({ value, onChange, inline }: Props) {
   if (inline) {
     const INLINE_OPTIONS = [null, "not5", 0, 1, 2, 3, 4, 5] as const;
     return (
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {INLINE_OPTIONS.map((opt) => (
           <button
             key={String(opt)}
             onClick={() => onChange(opt as RateFilter)}
-            className={`px-2.5 py-1.5 rounded-lg border text-xs transition-colors ${
+            className={`px-3 py-2 rounded-lg border text-lg transition-colors ${
               value === opt
                 ? "border-amber-400 dark:border-amber-500 bg-amber-50 dark:bg-amber-900/20 text-amber-500 dark:text-amber-400"
                 : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600"

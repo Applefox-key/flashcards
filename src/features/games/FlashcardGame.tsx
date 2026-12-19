@@ -469,13 +469,13 @@ export function FlashcardGame({
           <button
             onClick={goPrev}
             disabled={index === 0 || isNavigating}
-            className="sm:hidden px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0">
+            className="sm:hidden min-w-[90px] px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-lg font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0">
             {t("flashcard_game.prev_btn")}
           </button>
           <button
             onClick={goNext}
             disabled={index === cards.length - 1 || isNavigating}
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-medium text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0">
+            className="px-3 py-2.5 min-w-[90px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-lg font-medium text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0">
             {t("flashcard_game.next_btn")}
           </button>
         </div>

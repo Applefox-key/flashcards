@@ -105,9 +105,7 @@ export function GameHubPage() {
     <div className="max-w-3xl mx-auto pt-14 sm:pt-0">
       {/* Mobile top bar — replaces global header */}
       <div className="sm:hidden fixed top-0 left-0 right-0 z-40 h-14 flex items-center px-2 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <button
-          onClick={() => navigate(-1)}
-          className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+        <button onClick={() => navigate(-1)} className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <path d="M11 5L2 12l9 7v-4h11V9H11V5z" />
           </svg>
@@ -153,10 +151,12 @@ export function GameHubPage() {
 
       {/* Subtitle row */}
       <div className="flex items-center justify-between gap-3 sm:ml-8 mb-6">
-        <p className="text-sm text-gray-500 dark:text-gray-400">{t("game_hub.choose_activity")}</p>
+        <p className="text-md sm:text-sm text-gray-500 dark:text-gray-400">{t("game_hub.choose_activity")}</p>
         <div className="flex items-center gap-3">
           {!isLoading && (
-            <span className="text-xs text-gray-400">{t("collections.card_count", { count: cards.length })}</span>
+            <span className="text-md sm:text-xs text-gray-400">
+              {t("collections.card_count", { count: cards.length })}
+            </span>
           )}
           {!isLoading && !isPlaylist && (
             <button
@@ -197,7 +197,7 @@ export function GameHubPage() {
                       <span className={`font-semibold text-sm ${enough ? c.text : "text-gray-600 dark:text-gray-400"}`}>
                         {t(`game_hub.activities.${activity.type}.label`)}
                       </span>
-                      <span className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                      <span className="text-md sm:text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                         {t(`game_hub.activities.${activity.type}.desc`)}
                       </span>
                       {!enough && (
