@@ -12,7 +12,16 @@ import { useCollections, useCollectionsPaginated, useCollectionsSearchByCards } 
 import { useCollectionTags } from "@/features/collections/hooks/useCollectionTags";
 import { useLibraryUiStore } from "@/store/libraryUiStore";
 import { CollectionProgressBar } from "@/components/CollectionProgressBar";
-import { StudyDot, getAccentBorderClass } from "@/components/StudyDot";
+import {
+  StudyDot,
+  getAccentBorderClass,
+  getAccentBgClass,
+  getAccentIconBadgeClass,
+  getAccentHoverRingClass,
+  getAccentSideBorderClass,
+  getAccentButtonClass,
+} from "@/components/StudyDot";
+import { TbHeart, TbLock, TbLockOpen, TbFileText } from "react-icons/tb";
 import { MobileFab } from "@/components/MobileFab";
 import type { Collection, CollectionTag, CollectionStats, CollectionWithCardMatches, Playlist } from "@/types";
 import { PiShootingStarThin } from "react-icons/pi";
@@ -110,43 +119,60 @@ function CollectionCard({
   return (
     <div
       onClick={() => navigate(`/collections/${collection.id}`)}
-      className={`group bg-white relative dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 border-l-[5px] ${getAccentBorderClass(stats)} p-4 flex flex-col gap-2 cursor-pointer hover:shadow-2xl hover:shadow-indigo-500/20 dark:hover:shadow-indigo-500/15 hover:scale-[1.025] hover:z-10 hover:ring-2 hover:ring-indigo-300/60 dark:hover:ring-indigo-600/50 transition-all duration-150`}>
-      <StudyDot stats={stats} className="absolute top-3 right-3 w-3.5 h-3.5 shadow-sm" />
-
-      {/* Name + count */}
-      <div className="pr-6">
-        <div className="font-semibold text-gray-800 dark:text-gray-100 text-md uppercase tracking-wide truncate">
-          {highlight(collection.name, search)}
-        </div>
-        <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-xs text-gray-400 dark:text-gray-500">
-            {t("collections.card_count", { count: cardCount })}
-          </span>
-          {!!collection.isFavorite && <span className="text-base text-rose-400">♥</span>}
-          {!!collection.isPublic && <span className="text-sm leading-none">🔓</span>}
-          {collection.layout === "document" && <span className="text-xs text-teal-500 dark:text-teal-400">📄</span>}
-        </div>
+      className={`group relative rounded-xl border border-gray-200/80 dark:border-gray-700 border-l-[5px] ${getAccentBorderClass(stats)} ${getAccentBgClass(stats)} ${getAccentHoverRingClass(stats)} p-4 flex flex-col gap-3 cursor-pointer hover:shadow-2xl transition-all duration-150`}>
+      <StudyDot stats={stats} className="absolute top-3 right-3 w-3 h-3 shadow-sm" />
+      <div className="pointer-events-none absolute top-0 right-0 z-10 overflow-hidden rounded-tr-2xl">
+        <Link
+          to={`/play/${collection.id}`}
+          onClick={(e) => e.stopPropagation()}
+          className={`pointer-events-auto flex justify-center items-center w-fit shrink-0 text-sm font-medium ${getAccentButtonClass(stats)} text-white px-2.5 py-1.5 rounded-bl-xl rounded-tr-2xl gap-1.5 translate-x-full -translate-y-full group-hover:translate-x-0 group-hover:translate-y-0 group-hover:delay-150 transition-transform duration-200 ease-out`}>
+          <PiShootingStarThin className="w-4 h-4 shrink-0" />
+          <span>{t("collections.practice_btn")}</span>
+        </Link>
       </div>
 
+      {/* Icon badges */}
+      <div className="flex items-center gap-1.5 pr-6">
+        <span className={`flex items-center justify-center w-7 h-7 rounded-lg ${getAccentIconBadgeClass(stats)}`}>
+          {collection.isPublic ? <TbLockOpen size={24} /> : <TbLock size={24} />}
+        </span>
+        {!!collection.isFavorite && (
+          <span className={`flex items-center justify-center w-7 h-7 rounded-lg ${getAccentIconBadgeClass(stats)}`}>
+            <TbHeart size={24} />
+          </span>
+        )}
+        {collection.layout === "document" && (
+          <span className={`flex items-center justify-center w-7 h-7 rounded-lg ${getAccentIconBadgeClass(stats)}`}>
+            <TbFileText size={24} />
+          </span>
+        )}
+      </div>
+      {/* Name + count */}
+      <div className="pr-6">
+        <div className="font-bold text-gray-800 dark:text-gray-100 text-sm uppercase tracking-wide leading-tight truncate">
+          {highlight(collection.name, search)}
+        </div>
+        <div className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+          {t("collections.card_count", { count: cardCount })}
+        </div>
+      </div>
       {/* Progress bar with % */}
       <div className="flex items-center gap-2">
         <div className="flex-1">
-          <CollectionProgressBar stats={stats} variant="minimal" size="md" />
+          <CollectionProgressBar stats={stats} variant="minimal" size="lg" />
         </div>
         {learnedPct !== null && (
           <span className="text-xs text-gray-400 dark:text-gray-500 shrink-0 w-8 text-right">{learnedPct}%</span>
         )}
       </div>
-
       {/* Note */}
       {!compact && !!collection.note && (
         <p className="text-xs text-gray-400 dark:text-gray-500 truncate">{collection.note}</p>
       )}
-
       {/* Hover popup: first 3 cards */}
       {!compact && preview && preview.cards.length > 0 && (
-        <div className="absolute top-full left-0  mt-1.5 z-50 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-150 delay-500 w-full pointer-events-none">
-          <div className="bg-white dark:bg-gray-900 rounded-xl border border-indigo-200 dark:border-indigo-700/70 shadow-xl shadow-indigo-500/15 dark:shadow-indigo-500/10 p-3">
+        <div className="absolute top-full left-[3px] z-50 invisible group-hover:visible opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-200 delay-300 w-[calc(100%-6px)] pointer-events-none">
+          <div className={`${getAccentBgClass(stats)} rounded-b-xl border border-t-0 border-l-[5px] border-r-[5px] ${getAccentSideBorderClass(stats)} border-gray-200/80 dark:border-gray-700 shadow-[inset_0_6px_10px_-6px_rgba(0,0,0,0.12)] p-3`}>
             <div className="flex flex-col gap-1.5">
               {preview.cards.map((card) => (
                 <div key={card.id} className="grid grid-cols-2 gap-2 text-xs">
@@ -162,26 +188,24 @@ function CollectionCard({
           </div>
         </div>
       )}
-
       {/* Tags */}
       {tags.length > 0 && (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1 mt-auto">
           {tags.map((tag) => (
             <span
               key={tag.id}
-              className="inline-flex items-center gap-0.5 text-xs bg-violet-50 dark:bg-violet-900/30 text-purple-600 dark:text-violet-400 px-1.5 py-1.5 rounded-full">
+              className="inline-flex items-center text-xs bg-white/60 dark:bg-gray-700/50 text-gray-500 dark:text-gray-400 border border-gray-200/70 dark:border-gray-600/50 px-2 py-0.5 rounded-full">
               {tag.name}
             </span>
           ))}
         </div>
       )}
-
-      <Link
+      {/* <Link
         to={`/play/${collection.id}`}
         onClick={(e) => e.stopPropagation()}
-        className="flex justify-center items-center opacity-0 invisible absolute bottom-0 text-center right-0 w-full group-hover:delay-500 group-hover:visible group-hover:opacity-100 transition-[opacity,visibility] shrink-0 text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1.5 rounded-b-xl gap-1.5">
+        className="flex justify-center items-center opacity-0 invisible absolute top-0 text-center right-0 w-content group-hover:delay-500 group-hover:visible group-hover:opacity-100 transition-[opacity,visibility] shrink-0 text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1.5 rounded-bl-xl rounded-tr-xl gap-1.5">
         <PiShootingStarThin className="w-4 h-4" /> {t("collections.practice_btn")}
-      </Link>
+      </Link> */}
     </div>
   );
 }

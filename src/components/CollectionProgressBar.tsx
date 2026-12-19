@@ -5,7 +5,7 @@ interface Props {
   stats?: CollectionStats | null;
   variant?: "minimal" | "full" | "compact";
   className?: string;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
 }
 
 const EMPTY_BAR = (className: string) => (
@@ -48,7 +48,7 @@ export function CollectionProgressBar({ stats, variant = "minimal", className = 
     },
   ].filter(Boolean) as { width: number; color: string; label: string }[];
 
-  const barHeight = size === "md" ? "h-1.5" : "h-[1px] sm:h-[3px]";
+  const barHeight = size === "lg" ? "h-3" : size === "md" ? "h-1.5" : "h-[1px] sm:h-[3px]";
   const barCls = variant === "compact" ? "sm:flex-1" : className;
   const bar = (
     <div className={`flex ${barHeight} bg-gray-100 dark:bg-gray-700 rounded-full ${barCls}`}>

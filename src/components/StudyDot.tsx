@@ -31,15 +31,75 @@ const DOT_COLOR: Record<StatusColor, string> = {
 };
 
 const BORDER_COLOR: Record<StatusColor, string> = {
-  gray: "border-l-gray-200 dark:border-l-gray-600",
-  orange: "border-l-orange-200  dark:border-l-orange-200",
-  violet: "border-l-violet-300  dark:border-l-violet-300",
-  teal: "border-l-teal-300 dark:border-l-teal-300",
-  green: "border-l-green-200 dark:border-l-green-200",
+  gray:   "border-l-gray-200 dark:border-l-gray-600",
+  orange: "border-l-orange-200 dark:border-l-orange-200",
+  violet: "border-l-violet-300 dark:border-l-violet-300",
+  teal:   "border-l-teal-300 dark:border-l-teal-300",
+  green:  "border-l-green-200 dark:border-l-green-200",
+};
+
+const SIDE_BORDER_COLOR: Record<StatusColor, string> = {
+  gray:   "border-l-gray-200 dark:border-l-gray-600   border-r-gray-200 dark:border-r-gray-600",
+  orange: "border-l-orange-200 dark:border-l-orange-200 border-r-orange-200 dark:border-r-orange-200",
+  violet: "border-l-violet-300 dark:border-l-violet-300 border-r-violet-300 dark:border-r-violet-300",
+  teal:   "border-l-teal-300 dark:border-l-teal-300   border-r-teal-300 dark:border-r-teal-300",
+  green:  "border-l-green-200 dark:border-l-green-200  border-r-green-200 dark:border-r-green-200",
+};
+
+const BG_COLOR: Record<StatusColor, string> = {
+  gray: "bg-gray-50 dark:bg-gray-800",
+  orange: "bg-orange-50 dark:bg-orange-950/25",
+  violet: "bg-violet-50 dark:bg-violet-950/25",
+  teal: "bg-teal-50 dark:bg-teal-950/25",
+  green: "bg-green-50 dark:bg-green-950/25",
+};
+
+const ICON_BADGE: Record<StatusColor, string> = {
+  gray: "bg-gray-100 dark:bg-gray-700/60 text-gray-400 dark:text-gray-500",
+  orange: "bg-orange-100 dark:bg-orange-900/40 text-orange-500 dark:text-orange-400",
+  violet: "bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400",
+  teal: "bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400",
+  green: "bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400",
 };
 
 export function getAccentBorderClass(stats: CollectionStats | undefined): string {
   return BORDER_COLOR[getStatusColor(stats)];
+}
+
+export function getAccentSideBorderClass(stats: CollectionStats | undefined): string {
+  return SIDE_BORDER_COLOR[getStatusColor(stats)];
+}
+
+export function getAccentBgClass(stats: CollectionStats | undefined): string {
+  return BG_COLOR[getStatusColor(stats)];
+}
+
+export function getAccentIconBadgeClass(stats: CollectionStats | undefined): string {
+  return ICON_BADGE[getStatusColor(stats)];
+}
+
+const HOVER_RING: Record<StatusColor, string> = {
+  gray:   "hover:ring-[3px] hover:ring-gray-300 dark:hover:ring-gray-500",
+  orange: "hover:ring-[3px] hover:ring-orange-300 dark:hover:ring-orange-400/70",
+  violet: "hover:ring-[3px] hover:ring-violet-300 dark:hover:ring-violet-400/70",
+  teal:   "hover:ring-[3px] hover:ring-teal-300 dark:hover:ring-teal-400/70",
+  green:  "hover:ring-[3px] hover:ring-green-300 dark:hover:ring-green-400/70",
+};
+
+export function getAccentHoverRingClass(stats: CollectionStats | undefined): string {
+  return HOVER_RING[getStatusColor(stats)];
+}
+
+const BUTTON: Record<StatusColor, string> = {
+  gray:   "bg-indigo-600 hover:bg-indigo-500",
+  orange: "bg-orange-500 hover:bg-orange-400",
+  violet: "bg-violet-600 hover:bg-violet-500",
+  teal:   "bg-teal-600   hover:bg-teal-500",
+  green:  "bg-green-600  hover:bg-green-500",
+};
+
+export function getAccentButtonClass(stats: CollectionStats | undefined): string {
+  return BUTTON[getStatusColor(stats)];
 }
 
 function getDotConfig(stats: CollectionStats | undefined, t: ReturnType<typeof useTranslation>["t"]) {
