@@ -172,7 +172,8 @@ function CollectionCard({
       {/* Hover popup: first 3 cards */}
       {!compact && preview && preview.cards.length > 0 && (
         <div className="absolute top-full left-[3px] z-50 invisible group-hover:visible opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-200 delay-300 w-[calc(100%-6px)] pointer-events-none">
-          <div className={`${getAccentBgClass(stats)} rounded-b-xl border border-t-0 border-l-[5px] border-r-[5px] ${getAccentSideBorderClass(stats)} border-gray-200/80 dark:border-gray-700 shadow-[inset_0_6px_10px_-6px_rgba(0,0,0,0.12)] p-3`}>
+          <div
+            className={`${getAccentBgClass(stats)} rounded-b-xl border border-t-0 border-l-[5px] border-r-[5px] ${getAccentSideBorderClass(stats)} border-gray-200/80 dark:border-gray-700 shadow-[inset_0_6px_10px_-6px_rgba(0,0,0,0.12)] p-3`}>
             <div className="flex flex-col gap-1.5">
               {preview.cards.map((card) => (
                 <div key={card.id} className="grid grid-cols-2 gap-2 text-xs">

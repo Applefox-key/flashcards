@@ -9,7 +9,6 @@ import { useCopyCollection } from "@/features/collections/hooks/useCollections";
 import { useCollections } from "@/hooks/useCollectionHooks";
 import { useLibraryUiStore } from "@/store/libraryUiStore";
 import { FilterDrawer } from "@/features/collections/FilterDrawer";
-import { Button } from "@/components/Button";
 import { useToast } from "@/hooks/useToast";
 import type { Collection } from "@/types";
 import { PiShootingStarThin } from "react-icons/pi";
@@ -140,68 +139,66 @@ function PublicCollectionCard({ col, search, isMine, isCopied, onCopy, copyPendi
   const { t } = useTranslation();
   const categoryName = getCategoryName(col);
   const tagNames = getTagNames(col);
+  const allTags = [...(categoryName ? [categoryName] : []), ...tagNames];
 
   return (
     <div
       onClick={() => navigate(`/library/public/${col.id}`)}
-      className="group bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 py-1 px-4 sm:p-4 flex flex-col gap-1 sm:gap-2 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-600 hover:shadow-sm transition-all">
-      <div className="font-medium text-gray-800 dark:text-gray-100 text-sm leading-snug">
-        {highlight(col.name, search)}
+      className="group relative rounded-xl border border-gray-200/80 dark:border-gray-700 border-l-[5px] border-l-indigo-400 dark:border-l-indigo-500 bg-indigo-50/30 dark:bg-indigo-900/10 hover:ring-2 hover:ring-indigo-200 dark:hover:ring-indigo-700/60 p-4 flex flex-col gap-3 cursor-pointer hover:shadow-xl transition-all duration-150">
+
+      {/* Practice button — slides in on hover */}
+      <div className="pointer-events-none absolute top-0 right-0 z-10 overflow-hidden rounded-tr-xl">
+        <Link
+          to={`/play/flashcard/${col.id}`}
+          onClick={(e) => e.stopPropagation()}
+          className="pointer-events-auto flex items-center gap-1.5 text-sm font-medium bg-indigo-600 text-white px-2.5 py-1.5 rounded-bl-xl rounded-tr-xl translate-x-full -translate-y-full group-hover:translate-x-0 group-hover:translate-y-0 group-hover:delay-150 transition-transform duration-200 ease-out">
+          <PiShootingStarThin className="w-4 h-4 shrink-0" />
+          <span>{t("collections.practice_btn")}</span>
+        </Link>
       </div>
 
-      {(categoryName || tagNames.length > 0) && (
-        <div className="flex flex-wrap gap-1">
-          {categoryName && (
-            <span className="text-xs bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-700 px-1.5 sm:py-0.5 rounded-full">
-              {highlight(categoryName, search)}
-            </span>
-          )}
-          {tagNames.map((name) => (
+      {/* Ownership badge */}
+      <div className="flex items-center pr-6 min-h-[22px]">
+        {isMine ? (
+          <span className="text-xs font-medium text-indigo-500 dark:text-indigo-400 bg-indigo-100 dark:bg-indigo-900/40 px-2 py-0.5 rounded-full">
+            {t("public_library.your_collection")}
+          </span>
+        ) : isCopied ? (
+          <span className="text-xs font-medium text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/30 px-2 py-0.5 rounded-full">
+            {t("public_library.copied")}
+          </span>
+        ) : (
+          <button
+            onClick={(e) => { e.stopPropagation(); onCopy(col); }}
+            disabled={copyPending}
+            className="text-xs font-medium text-gray-400 dark:text-gray-500 bg-white/70 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-600 hover:border-indigo-300 dark:hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400 px-2.5 py-0.5 rounded-lg transition-colors">
+            {copyPending ? "…" : t("public_library.copy")}
+          </button>
+        )}
+      </div>
+
+      {/* Name + card count */}
+      <div className="pr-6">
+        <div className="font-bold text-gray-800 dark:text-gray-100 text-sm uppercase tracking-wide leading-tight truncate">
+          {highlight(col.name, search)}
+        </div>
+        <div className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+          {t("collections.card_count", { count: col.cardCount ?? 0 })}
+        </div>
+      </div>
+
+      {/* Tags */}
+      {allTags.length > 0 && (
+        <div className="flex flex-wrap gap-1 mt-auto">
+          {allTags.map((name) => (
             <span
               key={name}
-              className="text-xs bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-700 px-1.5 py-0.5 rounded-full">
+              className="inline-flex items-center text-xs bg-white/60 dark:bg-gray-700/50 text-gray-500 dark:text-gray-400 border border-gray-200/70 dark:border-gray-600/50 px-2 py-0.5 rounded-full">
               {highlight(name, search)}
             </span>
           ))}
         </div>
       )}
-
-      <div className="flex items-center justify-between gap-2 mt-auto sm:pt-1">
-        {" "}
-        <span className="text-xs text-gray-400 dark:text-gray-500 shrink-0">
-          {t("collections.card_count", { count: col.cardCount ?? 0 })}
-        </span>
-        <div className="flex items-center gap-2 min-w-0">
-          {" "}
-          <Link
-            to={`/play/flashcard/${col.id}`}
-            onClick={(e) => e.stopPropagation()}
-            className="flex opacity-0 group-hover:opacity-100 transition-opacity shrink-0 text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg">
-            <PiShootingStarThin className="w-4 h-4 mr-2" /> {t("collections.practice_btn")}
-          </Link>
-          {isMine ? (
-            <span className="text-xs text-indigo-400 dark:text-indigo-500 font-medium shrink-0">
-              {t("public_library.your_collection")}
-            </span>
-          ) : isCopied ? (
-            <span className="text-xs text-green-600 dark:text-green-400 font-medium shrink-0">
-              {t("public_library.copied")}
-            </span>
-          ) : (
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={(e) => {
-                e.stopPropagation();
-                onCopy(col);
-              }}
-              loading={copyPending}
-              className="border-none text-xs text-indigo-400 hover:text-indigo-600 transition-colors">
-              {t("public_library.copy")}
-            </Button>
-          )}{" "}
-        </div>
-      </div>
     </div>
   );
 }
@@ -293,15 +290,15 @@ export function PublicLibraryPage() {
         <LibraryTabsBar search={search} onSearch={(v) => setPublicLibrary({ search: v, activeTag: null, page: 1 })} />
 
         {allTagNames.length > 0 && (
-          <div className="hidden sm:flex flex-wrap gap-1.5 py-2 border-b border-slate-200/80 dark:border-slate-700/80 py-2 sm:px-3 bg-gray-100">
+          <div className="hidden sm:flex flex-wrap gap-1.5 py-2 border-b border-slate-200/80 dark:border-slate-700/80 sm:px-3 bg-gray-100 dark:bg-zinc-900/60">
             {allTagNames.map((tag) => (
               <button
                 key={tag}
                 onClick={() => setPublicLibrary({ activeTag: activeTag === tag ? null : tag, search: "", page: 1 })}
                 className={`text-xs px-2 py-0.5 rounded-full border transition-colors ${
                   activeTag === tag
-                    ? "bg-violet-100 text-violet-700 border-violet-300"
-                    : "border-transparent bg-gray-100 dark:bg-gray-800/60 text-gray-400 dark:text-gray-500 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:text-violet-600 dark:hover:text-violet-400"
+                    ? "bg-violet-600 border-violet-600 text-white"
+                    : "border-transparent bg-gray-200 dark:bg-gray-800/60 text-gray-500 dark:text-gray-400 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:text-violet-600 dark:hover:text-violet-400"
                 }`}>
                 {tag}
               </button>

@@ -437,7 +437,7 @@ export function Layout() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className={`h-full max-w-[1600px] mx-auto w-full h-fit ${isGamePage ? "sm:px-3 bg-gray-50 dark:bg-gray-900" : isCollectionDetailPage ? "px-0 bg-gray-50 dark:bg-gray-900" : "px-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl"}`}>
+            className={`max-w-[1600px] mx-auto w-full ${isGamePage ? "sm:px-3 bg-gray-50 dark:bg-gray-900" : isCollectionDetailPage ? "px-0 bg-gray-50 dark:bg-gray-900" : "px-0  border border-gray-200 dark:border-gray-700 rounded-xl"}`}>
             <Outlet />
           </motion.div>
         </main>

@@ -144,7 +144,7 @@ function ImageUploadField({
           onClick={() => inputRef.current?.click()}
           className="max-w-24 flex flex-col items-center justify-between sm:justify-start text-[18px] sm:text-md relative  max-h-24 h-24 p-3 text-center cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-500 transition-colors text-xs text-gray-400 dark:text-gray-500">
           {/* <BiImageAdd className="text-[3rem] sm:text-2xl sm:absolute bottom-0 left-0 sm:right-0 sm:left-unset" />{" "} */}
-          <TbCameraPlus className="text-[12rem] relative inline-block text-gray-500 hover:text-indigo-600 transition cursor-pointer" />
+          <TbCameraPlus className="max-w-24 max-h-20 text-[12rem] relative inline-block text-gray-500 hover:text-indigo-600 transition cursor-pointer" />
           {t("collection_detail.img_click_to_add")}
         </div>
       )}
